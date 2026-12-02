@@ -4,6 +4,7 @@ Colección de proyectos de **Machine Learning** desarrollados como parte de la f
 
 - 🌐 **Repositorio:** <https://github.com/AlejoMgz/T3_ml>
 - 🚀 **Demo en vivo (linear_regression):** <https://t3ml-production-92340371.up.railway.app>
+- 🩺 **Demo en vivo (random_forest):** <https://randomforest-production-9aee60a9.up.railway.app>
 
 ---
 
@@ -136,6 +137,8 @@ Hay dos formas de servir la interfaz:
 - **Separada:** `frontend/` incluye su propio `Dockerfile` con nginx. En ese caso define la variable `API_URL` del frontend con la URL pública del backend y despliega dos servicios.
 
 ### 2. `random_forest` — Diagnóstico clínico
+
+**Demo desplegada:** <https://randomforest-production-9aee60a9.up.railway.app>
 
 ```powershell
 cd ml_models/random_forest
