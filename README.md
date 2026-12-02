@@ -2,6 +2,9 @@
 
 Colección de proyectos de **Machine Learning** desarrollados como parte de la formación ADSO (Ficha 3494620). Reúne carga de datos, visión por computador, un chatbot de Telegram, un modelo de regresión lineal desplegable y un modelo de random forest para clasificación clínica.
 
+- 🌐 **Repositorio:** <https://github.com/AlejoMgz/T3_ml>
+- 🚀 **Demo en vivo (linear_regression):** <https://t3ml-production-92340371.up.railway.app>
+
 ---
 
 ## Contenido
@@ -82,6 +85,8 @@ pip install -r requirements.txt
 ### 1. `linear_regression` — Aurum (tasador de viviendas)
 
 Interfaz oscura con identidad propia ("Aurum") que consume una API de regresión lineal. El precio se calcula con `precio = β₀ + β₁ · área`.
+
+**Demo desplegada:** <https://t3ml-production-92340371.up.railway.app>
 
 **Ejecutar en local**
 
