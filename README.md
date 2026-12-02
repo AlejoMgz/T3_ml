@@ -36,6 +36,9 @@ t3_ml/
 ├── ml_models/
 │   ├── chatbot/
 │   │   ├── bot.py
+│   │   ├── requirements.txt
+│   │   ├── Dockerfile
+│   │   ├── railway.json
 │   │   └── .env.example
 │   ├── computer_vision/
 │   │   └── main.ipynb
@@ -48,6 +51,8 @@ t3_ml/
 │       ├── 1.Crear_Dataset_Mejorado.py
 │       ├── 2.Entrenar_modelo.py
 │       ├── 3.Predecir_enfermedad.py
+│       ├── Dockerfile        # App Streamlit
+│       ├── railway.json
 │       ├── data/
 │       └── models/
 ├── web/
@@ -180,6 +185,20 @@ Abre `index.html` con un servidor local (por ejemplo, la extensión *Live Server
 
 ---
 
+## Servicios desplegados
+
+Proyecto de Railway: <https://railway.com/project/b8bcccc2-f918-4ba3-9236-daaecd433171>
+
+| Servicio | Módulo | Estado | URL |
+|---|---|---|---|
+| `t3_ml` | `linear_regression` (Aurum) | 🟢 Online | <https://t3ml-production-92340371.up.railway.app> |
+| `random_forest` | `random_forest` (Streamlit) | 🟢 Online | <https://randomforest-production-9aee60a9.up.railway.app> |
+| `chatbot` | `chatbot` (Telegram) | ⚪ Sin desplegar | Requiere `TELEGRAM_BOT_TOKEN` |
+
+Cada servicio se construye desde su propio `Dockerfile` y `railway.json`. El chatbot quedó preparado para desplegarse como *worker* en cuanto se configure el token.
+
+---
+
 ## Despliegue en Railway
 
 El módulo `linear_regression` está preparado como **un único servicio**: un `Dockerfile` instala FastAPI, copia el frontend en `backend/static/` y expone el puerto que Railway inyecta con `$PORT`. El healthcheck apunta a `/api/health`.
@@ -204,6 +223,31 @@ railway domain        # genera la URL pública
 5. En **Settings → Networking**, genera un dominio público.
 
 No hace falta configurar variables de entorno: el servicio usa `PORT` automáticamente y el frontend llama a `/api/...` en el mismo origen.
+
+### Random forest (Streamlit)
+
+Se despliega como servicio independiente dentro del mismo proyecto:
+
+```powershell
+cd ml_models/random_forest
+railway link -p <PROJECT_ID>
+railway up --service random_forest
+railway domain --service random_forest
+```
+
+El healthcheck es `/_stcore/health`.
+
+### Chatbot (worker de Telegram)
+
+```powershell
+cd ml_models/chatbot
+railway link -p <PROJECT_ID>
+railway add --service chatbot
+railway variable set TELEGRAM_BOT_TOKEN=<token> --service chatbot
+railway up --service chatbot
+```
+
+Es un *worker* (no expone puerto). Sin `TELEGRAM_BOT_TOKEN` el servicio se detiene al arrancar.
 
 ---
 
