@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
+_original_backup/
+data/
+.ipynb_checkpoints/
